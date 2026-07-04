@@ -51,6 +51,7 @@ public class EnumDropdownAdapter : DropDownAdapterBase
 	/// </summary>
 	public override void SubmitDropdownValue()
 	{
+		Debug.Log("Submitting dropdown value: " + _indexToValueMap[dropdown.value], true);
 		SubmitValue(Enum.ToObject(prefEnum, _indexToValueMap[dropdown.value]));
 	}
 }
