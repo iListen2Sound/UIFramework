@@ -70,6 +70,8 @@ namespace UIFramework
 
 		public override void OnUpdate()
 		{
+			LifeCycleManager.CallUpdate();
+
 			UiToggleInputCheck();
 
 			if (isFirstLoad)
@@ -303,6 +305,7 @@ namespace UIFramework
 
 		public override void OnSceneWasLoaded(int buildIndex, string sceneName)
 		{
+			LifeCycleManager.CallSceneLoaded(buildIndex, sceneName);
 			Debug.Log($"Current buildIndex = {buildIndex} was loaded. sceneName = {sceneName}", true);
 			CurrentScene = sceneName.ToNormal();
 			if (CurrentScene == "loader")
