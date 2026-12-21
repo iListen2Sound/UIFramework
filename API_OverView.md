@@ -59,7 +59,12 @@ TestEntry21 = TestCategory2.CreateEntry("Entry 2-1", "0.5126", "Display Name 3",
 TestEntry22 = TestCategory2.CreateEntry("Entry 2-2", true, "Display Name 4", "Test bool");
 ```
 
-
+#### Accessing and modifying values:
+Entries are objects. You need to access their Value property to get or set the actual value. 
+```cs
+string value1 = TestEntry11.Value;
+TestEntry11.Value = "New Value";
+```
 </details>
 
 
@@ -76,7 +81,6 @@ string value1 = TestEntry11.Value;
 TestEntry11.Value = "New Value";
 ```
 - `MelonPreferences_Entry.EditedValue`: This is the temporary storage for values the user has entered into UI Framework. Clicking save will commit the `EditedValue` into the `Value`. Data stored in the `EditedValue` property doesn't go through validation. 
-
 
 -----
 ## UI Framework
@@ -113,6 +117,19 @@ public enum Example
     value2
 }
 ```
+-----
+
+## UI Refresh Request
+You can request a refresh from the UI through the MelonModel object which is returned by the `UI.RegisterMelon()` function and can be assigned to a variable
+```cs
+MelonModel MyModel = UI.RegisterMelon(this, myCategory1, myCategory2);
+```
+If you want to refresh the UI if, for example, you updated an EditedValue through code and you want the UI to reflect that change, you can call 
+```cs
+MyModel.RequestUpdateUI();
+```
+And this will cause UI Framework to update all the UI elements on the next `Update()` if your mod is the currently selected one.
+
 -----
 
 ## UI Refresh Request
