@@ -1065,41 +1065,6 @@
             
              </summary>
         </member>
-        <member name="M:UIFramework.Core.UiToggleInputCheck">
-            <summary>
-            Run OnUpdate. Check if the inputs for toggling the UI have been pressed.
-            </summary>
-        </member>
-        <member name="M:UIFramework.Core.InputToggled(System.Boolean)">
-            <summary>
-            The actual coroutine that toggles the UI. Has to be in a coroutine to allow for a delay if ModUI is present.
-            If ModUI is present, it matches UI Framework with ModUI.
-            A delay is needed to make sure ModUI's new state has been apllied first before it's copied
-            </summary>
-            <param name="matchModUI"></param>
-            <returns></returns>
-            <remarks>This is for ModUI Compatibility. If ModUI is installed, it ensures that UI Framework and ModUI always stay in sync</remarks>
-        </member>
-        <member name="M:UIFramework.Core.SyncModUIState">
-            <summary>
-            Runs after mod UI keyboard Toggle to make sure lastModUIState variable is correct
-            </summary>
-            <returns></returns>
-        </member>
-        <member name="M:UIFramework.Core.VRActivationAction">
-            <summary>
-            Checks if activation by VR input has been pressed
-            </summary>
-            <returns></returns>
-            <remarks>
-            Code yoinked from Baumritter's ModUI
-            </remarks>
-        </member>
-        <member name="M:UIFramework.Core.FirstGymLoad">
-            <summary>
-            Called on first gymload to build the UI and find the modUI window.
-            </summary>
-        </member>
         <member name="M:UIFramework.Debug.DiffLog(System.String,System.Boolean,System.Int32)">
             <summary>
             Call in OnUpdate to monitor variables per frame but only logs if they change
@@ -1212,6 +1177,36 @@
             <summary>
             UI's own preferences go here
             </summary>
+        </member>
+        <member name="M:UIFramework.UIFManager.UiToggleInputCheck">
+            <summary>
+            Run OnUpdate. Check if the inputs for toggling the UI have been pressed.
+            </summary>
+        </member>
+        <member name="M:UIFramework.UIFManager.SyncModUIState">
+            <summary>
+            Runs after mod UI keyboard Toggle to make sure lastModUIState variable is correct
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:UIFramework.UIFManager.VRActivationAction">
+            <summary>
+            Checks if activation by VR input has been pressed
+            </summary>
+            <returns></returns>
+            <remarks>
+            Code yoinked from Baumritter's ModUI
+            </remarks>
+        </member>
+        <member name="M:UIFramework.UIFManager.InputToggled(System.Boolean)">
+            <summary>
+            The actual coroutine that toggles the UI. Has to be in a coroutine to allow for a delay if ModUI is present.
+            If ModUI is present, it matches UI Framework with ModUI.
+            A delay is needed to make sure ModUI's new state has been apllied first before it's copied
+            </summary>
+            <param name="matchModUI"></param>
+            <returns></returns>
+            <remarks>This is for ModUI Compatibility. If ModUI is installed, it ensures that UI Framework and ModUI always stay in sync</remarks>
         </member>
     </members>
 </doc>
