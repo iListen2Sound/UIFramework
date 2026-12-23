@@ -23,9 +23,14 @@ internal static class LifeCycleManager
 				}
 			}
 		}*/
+	
+
+	
+	internal static string CurrentScene {get; private set;} 
 	internal static Action<int, string> SceneLoaded;
 	internal static void CallSceneLoaded(int buildIndex, string sceneName)
 	{
+		CurrentScene = sceneName.ToNormal();
 		if(sceneName == "Gym")
 		{
 			CallFirstGymLoad();
