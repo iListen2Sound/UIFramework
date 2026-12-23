@@ -134,8 +134,8 @@ public class WindowCoordinator : MonoBehaviour
 		DiscardActionButton.gameObject.SetActive(true);
 
 
-		WindowTitle.text = $"{Core.Instance.Info.Name} v{Core.Instance.Info.Version}";
-		TitleButtonText.text = $"{Core.Instance.Info.Name}\nv{Core.Instance.Info.Version}";
+		WindowTitle.text = $"{Core.CoreInstance.Info.Name} v{Core.CoreInstance.Info.Version}";
+		TitleButtonText.text = $"{Core.CoreInstance.Info.Name}\nv{Core.CoreInstance.Info.Version}";
 
 
 		BuildModList();

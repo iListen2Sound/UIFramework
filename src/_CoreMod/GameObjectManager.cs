@@ -61,7 +61,7 @@ namespace UIFramework
 
 			HiddenStorage.transform.SetParent(UIFGameObjects.transform, false);
 			HiddenStorage.SetActive(false);
-			AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.Instance, "UIFramework.Assets.uiframework", "UIframework"), UIFGameObjects.transform);
+			AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, "UIFramework.Assets.uiframework", "UIframework"), UIFGameObjects.transform);
 			AssetBundleLoaded.name = "UIFrameworkAssets";
 
 			Canvas = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "UICanvas")?.gameObject;

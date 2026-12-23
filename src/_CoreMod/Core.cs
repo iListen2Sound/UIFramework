@@ -33,7 +33,7 @@ namespace UIFramework
 	/// </summary>
 	public class Core : MelonMod
 	{
-		internal static Core Instance;
+		internal static Core CoreInstance;
 
 		internal string CurrentScene = "";
 
@@ -43,7 +43,7 @@ namespace UIFramework
 		public override void OnInitializeMelon()
 		{
 
-			Instance = this;
+			CoreInstance = this;
 			LoggerInstance.Msg("Initialized.");
 
 			UIFManager.Init();

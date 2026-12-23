@@ -36,6 +36,7 @@ internal static class UIFManager
 
 		Prefabs.LoadAssetBundle();
 		BuildUI();
+		
 	}
 
 	internal static void FirstLoad()
@@ -46,7 +47,7 @@ internal static class UIFManager
 	public static IEnumerator FindModUI()
 	{
 		yield return null;
-		GameObject uiObject = GameObject.Find("Game Instance/UI");
+		GameObject uiObject = GameObject.Find("Game CoreInstance/UI");
 		GameObject modUiWindow = uiObject?.transform?.Find("Mod_Setting_UI")?.gameObject;
 		ModUIWindow = modUiWindow ?? null;
 	}
@@ -307,7 +308,7 @@ internal static class UIFManager
 
 		//Show extra categories if debug mode is enabled
 
-		MyModel = UI.RegisterMelon(Core.Instance, Preferences.CatUIFramework, Preferences.Demo, Preferences.Experimental, Preferences.TestBooleans, Preferences.TestEmptyDisplayName);
+		MyModel = UI.RegisterMelon(Core.CoreInstance, Preferences.CatUIFramework, Preferences.Demo, Preferences.Experimental, Preferences.TestBooleans, Preferences.TestEmptyDisplayName);
 		MelonCategoryModel tester = (MelonCategoryModel)MyModel.GetSubmodel(Preferences.TestBooleans.Identifier);
 
 
