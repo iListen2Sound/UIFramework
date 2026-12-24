@@ -35,8 +35,6 @@ namespace UIFramework
 	{
 		internal static Core CoreInstance;
 
-		internal string CurrentScene = "";
-
 
 
 #pragma warning disable CS1591
