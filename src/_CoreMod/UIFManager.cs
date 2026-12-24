@@ -82,7 +82,6 @@ internal static class UIFManager
 	private static void UiToggleInputCheck()
 	{
 
-
 		if (Input.GetKeyDown(KeyCode.F9) && (Preferences.ToggleSettings.Value is ToggleOptions.Keyboard or ToggleOptions.KeyAndVR))
 		{
 			MelonCoroutines.Start(InputToggled(false));
@@ -97,8 +96,6 @@ internal static class UIFManager
 		{
 			MelonCoroutines.Start(SyncModUIState());
 		}
-
-
 	}
 	/// <summary>
 	/// Runs after mod UI keyboard Toggle to make sure lastModUIState variable is correct
