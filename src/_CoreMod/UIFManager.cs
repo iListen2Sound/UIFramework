@@ -24,9 +24,9 @@ internal static class UIFManager
 
 	internal static void Init()
 	{
-		Melon<Core>.Instance.Updated += OnUpdate;
-		Melon<Core>.Instance.SceneLoaded += OnSceneLoad;
-		Melon<Core>.Instance.FirstGymLoad += FirstLoad;
+		Core.Updated += OnUpdate;
+		Core.SceneLoaded += OnSceneLoad;
+		Core.FirstGymLoad += FirstLoad;
 
 		rightGrip.AddBinding("<XRController>{RightHand}/Trigger");
 		rightPrimary.AddBinding("<XRController>{RightHand}/primaryButton");
@@ -54,7 +54,7 @@ internal static class UIFManager
 
 	internal static void OnSceneLoad(int buildIndex, string sceneName)
 	{
-		if (!Melon<Core>.Instance.FirstLoad)
+		if (Core.FirstLoad)
 		{
 			if (UI.MainWindow.activeSelf)
 			{
@@ -70,7 +70,7 @@ internal static class UIFManager
 	{
 		UiToggleInputCheck();
 
-		if (Melon<Core>.Instance.FirstLoad)
+		if (Core.FirstLoad)
 			return;
 		//Debug.DiffLog($"UI is Visible {UI.IsVisible}",true);
 		ActivityCheck();

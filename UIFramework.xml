@@ -1081,6 +1081,42 @@
              <param name="debugOnly"></param>
              <param name="logLevel"></param>
         </member>
+        <member name="F:UIFramework.Prefabs.UIFGameObjects">
+            <summary>
+            Root Game Object for all of UI in DDOL
+            </summary>
+        </member>
+        <member name="F:UIFramework.Prefabs.AssetBundleLoaded">
+            <summary>
+            UI Assets from the asset bundle
+            </summary>
+        </member>
+        <member name="F:UIFramework.Prefabs.TempStorage">
+            <summary>
+            Temporary game object storage as they're being instantiated
+            </summary>
+        </member>
+        <member name="T:UIFramework.Helpers">
+            <summary>
+            contains various helper functions
+            ToNormal: Normalizes a string
+            GetDisplayNames
+            </summary>
+        </member>
+        <member name="M:UIFramework.Helpers.ToNormal(System.String)">
+             <summary>
+             Returns a normalized version of the specified string by converting it to lowercase, trimming whitespace, and
+             removing all spaces.
+             </summary>
+             <param name="text">The string to normalize. Cannot be null.</param>
+             <returns>A normalized string with all spaces removed, trimmed, and converted to lowercase.</returns>
+            <remarks>Returns empty string if input only contains whitespace</remarks>
+        </member>
+        <member name="T:UIFramework.Preferences">
+            <summary>
+            UI's own preferences go here
+            </summary>
+        </member>
         <member name="T:UIFramework.UI">
             <summary>
             primary public facing class, modders will interact with this to register their preferences and build the UI.
@@ -1140,42 +1176,6 @@
         <member name="T:UIFramework.PrefabType">
             <summary>
             Types of prefab
-            </summary>
-        </member>
-        <member name="F:UIFramework.Prefabs.UIFGameObjects">
-            <summary>
-            Root Game Object for all of UI in DDOL
-            </summary>
-        </member>
-        <member name="F:UIFramework.Prefabs.AssetBundleLoaded">
-            <summary>
-            UI Assets from the asset bundle
-            </summary>
-        </member>
-        <member name="F:UIFramework.Prefabs.TempStorage">
-            <summary>
-            Temporary game object storage as they're being instantiated
-            </summary>
-        </member>
-        <member name="T:UIFramework.Helpers">
-            <summary>
-            contains various helper functions
-            ToNormal: Normalizes a string
-            GetDisplayNames
-            </summary>
-        </member>
-        <member name="M:UIFramework.Helpers.ToNormal(System.String)">
-             <summary>
-             Returns a normalized version of the specified string by converting it to lowercase, trimming whitespace, and
-             removing all spaces.
-             </summary>
-             <param name="text">The string to normalize. Cannot be null.</param>
-             <returns>A normalized string with all spaces removed, trimmed, and converted to lowercase.</returns>
-            <remarks>Returns empty string if input only contains whitespace</remarks>
-        </member>
-        <member name="T:UIFramework.Preferences">
-            <summary>
-            UI's own preferences go here
             </summary>
         </member>
         <member name="M:UIFramework.UIFManager.UiToggleInputCheck">

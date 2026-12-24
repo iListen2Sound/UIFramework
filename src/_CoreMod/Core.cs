@@ -173,10 +173,6 @@ namespace UIFramework
 
 
 
-		private void SinglesaveClick()
-		{
-			Debug.Log("Clicked Single Save Button");
-		}
 	}
 	[AttributeUsage(AttributeTargets.Assembly)]
 	public class UIInfoAttribute : Attribute
