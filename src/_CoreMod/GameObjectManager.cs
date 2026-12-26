@@ -35,8 +35,10 @@ namespace UIFramework
 		internal static GameObject CatDisplayList;
 		internal static GameObject PrefDisplayList;
 
+
 		internal static GameObject ModTab;
 		internal static GameObject CatTab;
+
 
 		internal static GameObject TextPrefab;
 		internal static GameObject BoolPrefab;
@@ -45,6 +47,7 @@ namespace UIFramework
 		//internal static GameObject DoublePrefab;
 		internal static GameObject DropDownPrefab;
 		internal static GameObject SliderPrefab;
+		internal static GameObject ComboPrefab;
 
 		internal static GameObject ButtonPrefab;
 
@@ -89,6 +92,8 @@ namespace UIFramework
 
 			DropDownPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryDropdown")?.gameObject;
 			SliderPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntrySlider")?.gameObject;
+
+			ComboPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryComboArray")?.gameObject;
 
 			ButtonPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryButton")?.gameObject;
 
@@ -333,7 +338,7 @@ namespace UIFramework
 			trigger.triggers.Add(endEntry);
 
 			targetPanel.localScale = Preferences.UiScale.Value;
-			if(targetPanel.localScale.x < minScale || targetPanel.localScale.x > maxScale)
+			if (targetPanel.localScale.x < minScale || targetPanel.localScale.x > maxScale)
 			{
 				targetPanel.localScale = new Vector3(
 					Mathf.Clamp(targetPanel.localScale.x, minScale, maxScale),

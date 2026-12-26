@@ -43,6 +43,7 @@ namespace UIFramework
 
 			CoreInstance = this;
 			LoggerInstance.Msg("Initialized.");
+			InputBroker.ComboResolver.Initialize(); //Initialize before UIFManager due to Tomlet registration
 
 			UIFManager.Init();
 			
@@ -55,8 +56,6 @@ namespace UIFramework
 		public override void OnUpdate()
 		{
 			CallUpdate();
-
-
 		}
 		public override void OnSceneWasLoaded(int buildIndex, string sceneName)
 		{
@@ -117,7 +116,7 @@ namespace UIFramework
 		{
 			if (!FirstLoad)
 			{
-				Debug.Log("Lifecycle.CallFirstGymLoad: FirstLoad is false, skipping invocation.");
+				Debug.Log("Lifecycle.CallFirstGymLoad: FirstLoad is false, skipping invocation.", true);
 				return;
 			}
 			

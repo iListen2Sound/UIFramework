@@ -5,6 +5,7 @@ using UIFramework.UiExtensions;
 using System.Collections;
 using Il2CppTMPro;
 using UIFramework.Adapters;
+using UIFramework.InputBroker;
 namespace UIFramework
 {
 	/// <summary>
@@ -33,6 +34,8 @@ namespace UIFramework
 
 
 		internal static MelonPreferences_Category Experimental;
+		internal static MelonPreferences_Entry<ComboComponents> ExperimentalCombo;
+		internal static MelonPreferences_Entry<bool> ExperimentalBool;
 		internal static MelonPreferences_Entry<Color> ExperimentalColor;
 		internal static MelonPreferences_Entry<float> ExperimentalSlider;
 		internal static MelonPreferences_Entry<int> ExperimentalIntSlider;
@@ -107,11 +110,15 @@ namespace UIFramework
 			UiScale = Footprint.CreateEntry("UiScale", Vector3.one, "UI Scale", null, true);
 			UiHeight = Footprint.CreateEntry("UiHeight", 600f, "UI Height", null, true);
 
+
+
+
 			Experimental = MelonPreferences.CreateCategory("UIFrameworkExperimental", "Experimental Settings", true);
 			Experimental.SetFilePath(Path.Combine(USER_DATA, CONFIG_FILE));
 
+			ExperimentalCombo = Experimental.CreateEntry("ComboTest", ComboComponents.RPrimary | ComboComponents.RSecondary, "Test Combo", "This is a test combo input.");
 
-			ExperimentalColor = Experimental.CreateEntry("ColorTest", new UnityEngine.Color(50, 238, 165, 255), "Test color", "ColorTest");
+			//ExperimentalColor = Experimental.CreateEntry("ColorTest", new UnityEngine.Color(50, 238, 165, 255), "Test color", "ColorTest");
 			UI.CreateButtonEntry(Experimental, "Test Buttton", "", "This is a test button entry that should not be treated as an actual preference and should not be saved to the config file.", TestButtonAsEntry);
 
 			ExperimentalSlider = Experimental.CreateEntry("SliderTest", 0.5f, "Test Slider", "This is a test slider with a range from 0 to 1", false, false, new UiExtensions.SliderDescriptor { Min = 0, Max = 1, DecimalPlaces = 3 });
