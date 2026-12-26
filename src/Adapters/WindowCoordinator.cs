@@ -178,7 +178,8 @@ public class WindowCoordinator : MonoBehaviour
 	}
 	void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape))
+		//if (Input.GetKeyDown(KeyCode.Escape))
+		if(UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true)
 		{
 			// Deselect the currently selected UI element
 			EventSystem.current.SetSelectedGameObject(null);

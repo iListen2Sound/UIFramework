@@ -81,8 +81,10 @@ internal static class UIFManager
 	/// </summary>
 	private static void UiToggleInputCheck()
 	{
+		Keyboard keyboard = Keyboard.current;
 
-		if (Input.GetKeyDown(KeyCode.F9) && (Preferences.ToggleSettings.Value is ToggleOptions.Keyboard or ToggleOptions.KeyAndVR))
+		//if (Input.GetKeyDown(KeyCode.F9) && (Preferences.ToggleSettings.Value is ToggleOptions.Keyboard or ToggleOptions.KeyAndVR))
+		if(keyboard != null && keyboard.f9Key.wasPressedThisFrame && (Preferences.ToggleSettings.Value is ToggleOptions.Keyboard or ToggleOptions.KeyAndVR))
 		{
 			MelonCoroutines.Start(InputToggled(false));
 		}
@@ -92,7 +94,8 @@ internal static class UIFManager
 		}
 
 		//Listen for F10 key to record if ModUI is open or closed.
-		if (Input.GetKeyDown(KeyCode.F10))
+		//if (Input.GetKeyDown(KeyCode.F10))
+		if(keyboard != null && keyboard.f10Key.wasPressedThisFrame)
 		{
 			MelonCoroutines.Start(SyncModUIState());
 		}
