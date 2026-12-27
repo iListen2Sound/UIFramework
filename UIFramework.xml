@@ -1208,5 +1208,25 @@
             <returns></returns>
             <remarks>This is for ModUI Compatibility. If ModUI is installed, it ensures that UI Framework and ModUI always stay in sync</remarks>
         </member>
+        <member name="T:UIFramework.InputManager.InputWrapper">
+            <summary>
+            UI Framework's wrapper for Unity's InputAction
+            </summary>
+        </member>
+        <member name="E:UIFramework.InputManager.InputWrapper.Pressed">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="E:UIFramework.InputManager.InputWrapper.Released">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:UIFramework.InputManager.InputWrapper.Update">
+            <summary>
+            
+            </summary>
+        </member>
     </members>
 </doc>

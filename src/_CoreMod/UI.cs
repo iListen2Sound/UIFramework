@@ -211,6 +211,9 @@ public partial class UI
 	[Obsolete(ObsoleteRegisterMessage, true)]
 	public static UIFModel.ModelMod Register(MelonBase modInstance)
 	{
+		Debug.Log($"Error: Access of deprecated member"+
+		$"\n{modInstance.Info.Name} is calling the deprecated .Register() method from UI Framework." + 
+		$"\nThis error is non-fatal and will not affect your experience of the mod in question, UI Framework, or the game.", false, 2);
 		UIFModel.ModelMod NewModModel = new(modInstance);
 		ModelInstance.AddSubmodel(NewModModel);
 		return NewModModel;

@@ -43,10 +43,11 @@ namespace UIFramework
 
 			CoreInstance = this;
 			LoggerInstance.Msg("Initialized.");
-			InputBroker.ComboResolver.Initialize(); //Initialize before UIFManager due to Tomlet registration
+			//InputManager.TesterClass.Initialize(); //Initialize before UIFManager due to Tomlet registration
+			InputManager.Broker.Initialize();
 
 			UIFManager.Init();
-			
+
 		}
 		public override void OnLateInitializeMelon()
 		{

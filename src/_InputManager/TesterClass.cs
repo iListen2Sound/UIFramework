@@ -10,9 +10,9 @@ using UnityEngine;
 
 //using static RumbleModdingAPI.RMAPI.GameObjects;
 
-namespace UIFramework.InputBroker;
+namespace UIFramework.InputManager;
 
-internal static class ComboResolver
+internal static class TesterClass
 {
 
 	static InputActionMap BinaryActionMap = new("VR");
@@ -65,26 +65,16 @@ internal static class ComboResolver
 	{
 		Core.SceneLoaded += SceneLoaded;
 		Core.Updated += Update;
-		Core.LoaderLoad += FirstLoad;
+		//Core.LoaderLoad += FirstLoad;
 
 
-		RegisterTomletMapper();
+		//RegisterTomletMapper();
+		FirstLoad();
+
+		Core.LoaderLoad += () => BinaryActionMap.Enable();
 	}
 
-	private static void RegisterTomletMapper()
-	{
-		TomletMain.RegisterMapper<ComboComponents>(SerializeCombo, ParseCombo);
-	}
-	private static TomlValue SerializeCombo(ComboComponents flags)
-	{
-		return new TomlString(flags.ToString());
-	}
-	private static ComboComponents ParseCombo(TomlValue tomlValue)
-	{
-		if (tomlValue is TomlString tomlStr && Enum.TryParse<ComboComponents>(tomlStr.Value, out var result))
-			return result;
-		throw new ArgumentException("Invalid ComboComponents value");
-	}
+
 
 	internal static void SceneLoaded(int buildIndex, string sceneName)
 	{
@@ -105,7 +95,7 @@ internal static class ComboResolver
 				);
 			}
 		}
-		//BinaryActionMap.add_actionTriggered(new System.Action<InputAction.CallbackContext>(OnActionMapTriggered));
+		//BinaryActionMap.add_actionTriggered(new System.UnityAction<InputAction.CallbackContext>(OnActionMapTriggered));
 
 	}
 	internal static void GetControlSurfaces()
@@ -194,7 +184,7 @@ internal static class ComboResolver
 		{
 			if (action.WasPressedThisFrame())
 			{
-				Debug.Log($"Input Action Triggered: {action.name}");
+				//Debug.Log($"InputSurface UnityAction Triggered: {action.name}");
 			}
 		}
 
