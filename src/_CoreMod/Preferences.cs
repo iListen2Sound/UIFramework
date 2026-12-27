@@ -1,11 +1,13 @@
-using MelonLoader;
-using UnityEngine;
-using System.ComponentModel.DataAnnotations;
-using UIFramework.UiExtensions;
-using System.Collections;
 using Il2CppTMPro;
+using MelonLoader;
+using System.Collections;
+using System.ComponentModel.DataAnnotations;
+using Tomlet;
+using Tomlet.Models;
 using UIFramework.Adapters;
-using UIFramework.InputBroker;
+using UIFramework.InputManager;
+using UIFramework.UiExtensions;
+using UnityEngine;
 namespace UIFramework
 {
 	/// <summary>
@@ -34,7 +36,7 @@ namespace UIFramework
 
 
 		internal static MelonPreferences_Category Experimental;
-		internal static MelonPreferences_Entry<ComboComponents> ExperimentalCombo;
+		internal static MelonPreferences_Entry<InputManager.InputFlags> ExperimentalCombo;
 		internal static MelonPreferences_Entry<bool> ExperimentalBool;
 		internal static MelonPreferences_Entry<Color> ExperimentalColor;
 		internal static MelonPreferences_Entry<float> ExperimentalSlider;
@@ -73,6 +75,9 @@ namespace UIFramework
 
 		internal static void InitializePrefs()
 		{
+
+			RegisterTomletMapper();
+
 			if (!Directory.Exists(USER_DATA))
 				Directory.CreateDirectory(USER_DATA);
 
@@ -116,7 +121,7 @@ namespace UIFramework
 			Experimental = MelonPreferences.CreateCategory("UIFrameworkExperimental", "Experimental Settings", true);
 			Experimental.SetFilePath(Path.Combine(USER_DATA, CONFIG_FILE));
 
-			ExperimentalCombo = Experimental.CreateEntry("ComboTest", ComboComponents.RPrimary | ComboComponents.RSecondary, "Test Combo", "This is a test combo input.");
+			ExperimentalCombo = Experimental.CreateEntry("ComboTest", InputManager.InputFlags.RPrimary | InputManager.InputFlags.RSecondary, "Test Combo", "This is a test combo input.");
 
 			//ExperimentalColor = Experimental.CreateEntry("ColorTest", new UnityEngine.Color(50, 238, 165, 255), "Test color", "ColorTest");
 			UI.CreateButtonEntry(Experimental, "Test Buttton", "", "This is a test button entry that should not be treated as an actual preference and should not be saved to the config file.", TestButtonAsEntry);
@@ -251,7 +256,24 @@ namespace UIFramework
 		}
 
 
+		private static void RegisterTomletMapper()
+		{
+			TomletMain.RegisterMapper<InputFlags>(SerializeCombo, ParseCombo);
+		}
+		private static TomlValue SerializeCombo(InputFlags flags)
+		{
+			return new TomlString(flags.ToString());
+		}
+		private static InputFlags ParseCombo(TomlValue tomlValue)
+		{
+			if (tomlValue is TomlString tomlStr && Enum.TryParse<InputFlags>(tomlStr.Value, out var result))
+				return result;
+			throw new ArgumentException("Invalid InputSurface value");
+		}
+
 	}
+
+
 
 	internal enum NonZeroBased
 	{

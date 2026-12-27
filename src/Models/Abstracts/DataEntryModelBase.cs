@@ -1,7 +1,7 @@
 using UIFramework.Adapters;
 using UIFramework.UiExtensions;
 using UnityEngine;
-using UIFramework.InputBroker;
+using UIFramework.InputManager;
 namespace UIFramework.Models;
 
 /// <summary>
