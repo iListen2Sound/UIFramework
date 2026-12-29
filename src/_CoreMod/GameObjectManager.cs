@@ -10,6 +10,7 @@ namespace UIFramework
 {
 	internal static partial class Prefabs
 	{
+		internal static AssetBundle UIFAssets;
 		/// <summary>
 		/// Root Game Object for all of UI in DDOL
 		/// </summary>
@@ -18,7 +19,7 @@ namespace UIFramework
 		/// <summary>
 		/// UI Assets from the asset bundle
 		/// </summary>
-		internal static GameObject AssetBundleLoaded;
+		internal static GameObject AssetBundleGameObject;
 
 		/// <summary>
 		/// Temporary game object storage as they're being instantiated
@@ -47,7 +48,7 @@ namespace UIFramework
 		//internal static GameObject DoublePrefab;
 		internal static GameObject DropDownPrefab;
 		internal static GameObject SliderPrefab;
-		internal static GameObject ComboPrefab;
+		internal static GameObject InputBindingPrefab;
 
 		internal static GameObject ButtonPrefab;
 
@@ -66,42 +67,43 @@ namespace UIFramework
 			HiddenStorage.SetActive(false);
 			//AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, "UIFramework.Assets.uiframework", "UIframework"), UIFGameObjects.transform);
 			string assetBundlePath = Application.platform == RuntimePlatform.Android ? "UIFramework.Assets.androidbundle" : "UIFramework.Assets.uiframework";
-			AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, assetBundlePath, "UIframework"), UIFGameObjects.transform);
-			AssetBundleLoaded.name = "UIFrameworkAssets";
 
-			Canvas = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "UICanvas")?.gameObject;
-			MainWindowSource = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Root")?.gameObject;
-			MainWindowDragHandle = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DragHandle")?.gameObject;
-			MainWindowScaleHandle = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ScaleHandle")?.gameObject;
-			MainWindowStretchHandle = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "StretchHandle")?.gameObject;
+			AssetBundleGameObject = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, assetBundlePath, "UIframework"), UIFGameObjects.transform);
+			AssetBundleGameObject.name = "UIFrameworkAssets";
+
+			Canvas = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "UICanvas")?.gameObject;
+			MainWindowSource = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Root")?.gameObject;
+			MainWindowDragHandle = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DragHandle")?.gameObject;
+			MainWindowScaleHandle = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ScaleHandle")?.gameObject;
+			MainWindowStretchHandle = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "StretchHandle")?.gameObject;
 
 
-			ModDisplayList = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ModRegCont")?.gameObject;
-			CatDisplayList = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CatRegCont")?.gameObject;
-			PrefDisplayList = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefRegCont")?.gameObject;
+			ModDisplayList = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ModRegCont")?.gameObject;
+			CatDisplayList = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CatRegCont")?.gameObject;
+			PrefDisplayList = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefRegCont")?.gameObject;
 
-			ModTab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ModEntry")?.gameObject;
-			CatTab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CategoryTab")?.gameObject;
+			ModTab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ModEntry")?.gameObject;
+			CatTab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CategoryTab")?.gameObject;
 
-			TextPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryText")?.gameObject;
-			BoolPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryBool")?.gameObject;
+			TextPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryText")?.gameObject;
+			BoolPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryBool")?.gameObject;
 
-			IntPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryInt")?.gameObject;
-			FloatPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryFloat")?.gameObject;
+			IntPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryInt")?.gameObject;
+			FloatPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryFloat")?.gameObject;
 			//DoublePrefab = GameObject.Instantiate(FloatPrefab, AssetBundleLoaded.transform);
 
-			DropDownPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryDropdown")?.gameObject;
-			SliderPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntrySlider")?.gameObject;
+			DropDownPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryDropdown")?.gameObject;
+			SliderPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntrySlider")?.gameObject;
 
-			ComboPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryComboArray")?.gameObject;
+			InputBindingPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryComboArray")?.gameObject;
 
-			ButtonPrefab = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryButton")?.gameObject;
+			ButtonPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryButton")?.gameObject;
 
 
-			MainActionButton = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SaveActionButton")?.gameObject.GetComponent<Button>();
-			MinimizeButton = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Minimize")?.gameObject.GetComponent<Button>();
+			MainActionButton = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SaveActionButton")?.gameObject.GetComponent<Button>();
+			MinimizeButton = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Minimize")?.gameObject.GetComponent<Button>();
 
-			DiscardButton = AssetBundleLoaded.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DiscardActionButton")?.gameObject.GetComponent<Button>();
+			DiscardButton = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DiscardActionButton")?.gameObject.GetComponent<Button>();
 			DiscardButton.gameObject.SetActive(false);
 
 
@@ -153,6 +155,9 @@ namespace UIFramework
 			MainWindowStretchHandle.AddComponent<EventTrigger>();
 
 			MainWindowSource.SetActive(false);
+
+
+			
 		}
 
 

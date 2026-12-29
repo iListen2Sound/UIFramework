@@ -1086,7 +1086,7 @@
             Root Game Object for all of UI in DDOL
             </summary>
         </member>
-        <member name="F:UIFramework.Prefabs.AssetBundleLoaded">
+        <member name="F:UIFramework.Prefabs.AssetBundleGameObject">
             <summary>
             UI Assets from the asset bundle
             </summary>
@@ -1166,17 +1166,12 @@
             </summary>
             <param name="melonInstance"></param>
         </member>
-        <member name="M:UIFramework.UI.GetPrefabInstance(UIFramework.PrefabType)">
+        <member name="M:UIFramework.UI.GetPrefabInstance(PrefabType)">
             <summary>
             Get a prefab instance for a View Type
             </summary>
             <param name="input"></param>
             <returns></returns>
-        </member>
-        <member name="T:UIFramework.PrefabType">
-            <summary>
-            Types of prefab
-            </summary>
         </member>
         <member name="M:UIFramework.UIFManager.UiToggleInputCheck">
             <summary>
@@ -1208,24 +1203,29 @@
             <returns></returns>
             <remarks>This is for ModUI Compatibility. If ModUI is installed, it ensures that UI Framework and ModUI always stay in sync</remarks>
         </member>
-        <member name="T:UIFramework.InputManager.InputWrapper">
+        <member name="T:UIFramework.InputManager.WrappedInput">
             <summary>
             UI Framework's wrapper for Unity's InputAction
             </summary>
         </member>
-        <member name="E:UIFramework.InputManager.InputWrapper.Pressed">
+        <member name="E:UIFramework.InputManager.WrappedInput.Pressed">
             <summary>
             
             </summary>
         </member>
-        <member name="E:UIFramework.InputManager.InputWrapper.Released">
+        <member name="E:UIFramework.InputManager.WrappedInput.Released">
             <summary>
             
             </summary>
         </member>
-        <member name="M:UIFramework.InputManager.InputWrapper.Update">
+        <member name="M:UIFramework.InputManager.WrappedInput.Update">
             <summary>
             
+            </summary>
+        </member>
+        <member name="T:PrefabType">
+            <summary>
+            Types of prefab
             </summary>
         </member>
     </members>

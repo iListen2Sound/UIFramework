@@ -126,6 +126,7 @@ public static partial class UI
 			PrefabType.Button => GameObject.Instantiate(Prefabs.ButtonPrefab),
 			PrefabType.Dropdown => GameObject.Instantiate(Prefabs.DropDownPrefab),
 			PrefabType.Slider => GameObject.Instantiate(Prefabs.SliderPrefab),
+			PrefabType.InputBinding => GameObject.Instantiate(Prefabs.InputBindingPrefab),
 			_ => GameObject.Instantiate(Prefabs.TextPrefab),
 		};
 		selectedPrefab.transform.SetParent(Prefabs.TempStorage.transform);
