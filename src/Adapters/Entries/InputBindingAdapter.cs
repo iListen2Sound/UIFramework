@@ -8,20 +8,23 @@ using System.Threading.Tasks;
 using UIFramework.Adapters;
 using UIFramework.InputManager;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using Image = UnityEngine.UI.Image;
 namespace UIFramework.Adapters;
 
 [RegisterTypeInIl2Cpp]
 internal class InputBindingAdapter : DataEntryAdapter
 {
+	InputFlags selectedInput = InputFlags.None;
 
 	GameObject comboArray => this.gameObject.transform.Find("Data/ComboArray").gameObject;
 	GameObject sourceLeft => this.gameObject.transform.Find("SourceSelection/LUsageArray").gameObject;
 	GameObject sourceRight => this.gameObject.transform.Find("SourceSelection/RUsageArray").gameObject;
 
 	GameObject chkSequence => this.gameObject.transform.Find("SourceSelection/Options/Sequence").gameObject;
-	GameObject btnReset => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject;
+	Button btnReset => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject.GetComponent<Button>();
 	GameObject chkFilter => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject;
 
 
@@ -34,6 +37,8 @@ internal class InputBindingAdapter : DataEntryAdapter
 	{
 		ClearAllSelected();
 		PopulateSources();
+
+		btnReset.onClick.AddListener((UnityAction)ClearAllSelected);
 	}
 
 	private void ClearAllSelected()
@@ -50,11 +55,15 @@ internal class InputBindingAdapter : DataEntryAdapter
 		{
 			if (name == "None")
 				continue;
+
+			InputFlags current = Enum.Parse<InputFlags>(name);
 			try
 			{
 				GameObject inputItem = GameObject.Instantiate(Prefabs.ComboItemPrefab, name.Substring(0, 1) == "L" ? sourceLeft.transform : sourceRight.transform);
 				Image icon = inputItem.transform.GetChild(0).GetComponent<Image>();
-				icon.sprite = Prefabs.IconSource[name];
+				icon.sprite = Prefabs.IconSource[current];
+
+
 			}
 			catch (Exception ex)
 			{
@@ -66,4 +75,8 @@ internal class InputBindingAdapter : DataEntryAdapter
 		}
 
 	}
+
+	
+
+	
 }

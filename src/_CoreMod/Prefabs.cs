@@ -62,7 +62,7 @@ namespace UIFramework
 
 		static List<Texture2D> SteamFrameIcons;
 
-		internal static Dictionary<string, Sprite> IconSource = new();
+		internal static Dictionary<InputFlags, Sprite> IconSource = new();
 
 		internal static void LoadAssetBundle()
 		{
@@ -178,7 +178,7 @@ namespace UIFramework
 
 		}
 
-		static Dictionary<string, Sprite> LoadIcons()
+		static Dictionary<InputFlags, Sprite> LoadIcons()
 		{
 			foreach (string assetName in UIFAssets.GetAllAssetNames())
 			{
@@ -186,11 +186,12 @@ namespace UIFramework
 			}
 
 
-			Dictionary<string, Sprite> iconsList = new();
+			Dictionary<InputFlags, Sprite> iconsList = new();
 
 			string[] names = Enum.GetNames<InputFlags>();
 			foreach (string name in names)
 			{
+				InputFlags currentInput = Enum.Parse<InputFlags>(name);
 				if (name == "None")
 					continue;
 
@@ -198,7 +199,7 @@ namespace UIFramework
 
 				icon.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
-				iconsList.Add(name, icon);
+				iconsList.Add(currentInput, icon);
 
 
 			}
