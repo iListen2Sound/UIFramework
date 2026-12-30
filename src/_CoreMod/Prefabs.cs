@@ -2,6 +2,7 @@
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using MelonLoader;
 using UIFramework.Adapters;
+using UIFramework.InputManager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -56,6 +57,12 @@ namespace UIFramework
 		internal static Button DiscardButton;
 		internal static Button MinimizeButton;
 
+
+
+		static List<Texture2D> SteamFrameIcons;
+
+		static Dictionary<InputFlags, Texture2D> IconSource = new();
+
 		internal static void LoadAssetBundle()
 		{
 			Debug.Log("LoadingUIFramework AssetBundle", true);
@@ -66,10 +73,13 @@ namespace UIFramework
 			HiddenStorage.transform.SetParent(UIFGameObjects.transform, false);
 			HiddenStorage.SetActive(false);
 			//AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, "UIFramework.Assets.uiframework", "UIframework"), UIFGameObjects.transform);
-			string assetBundlePath = Application.platform == RuntimePlatform.Android ? "UIFramework.Assets.androidbundle" : "UIFramework.Assets.uiframework";
+			/*string assetBundlePath = Application.platform == RuntimePlatform.Android ? "UIFramework.Assets.androidbundle" : "UIFramework.Assets.uiframework";
 
 			AssetBundleGameObject = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, assetBundlePath, "UIframework"), UIFGameObjects.transform);
-			AssetBundleGameObject.name = "UIFrameworkAssets";
+			AssetBundleGameObject.name = "UIFrameworkAssets";*/
+
+			UIFAssets = Utilities.GetBundleFromEmbeddedResource("UIFramework.Assets.uiframework");
+			AssetBundleGameObject = GameObject.Instantiate(UIFAssets.LoadAsset<GameObject>("UIFramework"), UIFGameObjects.transform);
 
 			Canvas = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "UICanvas")?.gameObject;
 			MainWindowSource = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Root")?.gameObject;
@@ -156,9 +166,27 @@ namespace UIFramework
 
 			MainWindowSource.SetActive(false);
 
-
+			IconSource = LoadIcons();
 			
 		}
+
+		static Dictionary<InputFlags, Texture2D> LoadIcons()
+		{
+			Dictionary<InputFlags, Texture2D> iconsList = new Dictionary<InputFlags, Texture2D>();
+
+			string[] names = Enum.GetNames<InputFlags>();
+			foreach (string name in names)
+			{
+				Texture2D icon = UIFAssets.LoadAsset<Texture2D>(name);
+				iconsList.Add(Enum.Parse<InputFlags>(name), icon);
+				Debug.Log($"Successfully added icon: {name}");
+
+			}
+			return iconsList;
+		}
+
+
+
 
 
 		#region Ulvak Generated

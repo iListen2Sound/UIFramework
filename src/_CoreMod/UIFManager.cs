@@ -24,7 +24,6 @@ internal static class UIFManager
 
 	internal static void Init()
 	{
-		Core.Updated += OnUpdate;
 		Core.SceneLoaded += OnSceneLoad;
 		Core.FirstGymLoad += FirstLoad;
 
@@ -36,6 +35,7 @@ internal static class UIFManager
 
 		Prefabs.LoadAssetBundle();
 		BuildUI();
+		Core.Updated += OnUpdate;
 		
 	}
 

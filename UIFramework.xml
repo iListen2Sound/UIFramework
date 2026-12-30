@@ -1081,21 +1081,6 @@
              <param name="debugOnly"></param>
              <param name="logLevel"></param>
         </member>
-        <member name="F:UIFramework.Prefabs.UIFGameObjects">
-            <summary>
-            Root Game Object for all of UI in DDOL
-            </summary>
-        </member>
-        <member name="F:UIFramework.Prefabs.AssetBundleGameObject">
-            <summary>
-            UI Assets from the asset bundle
-            </summary>
-        </member>
-        <member name="F:UIFramework.Prefabs.TempStorage">
-            <summary>
-            Temporary game object storage as they're being instantiated
-            </summary>
-        </member>
         <member name="T:UIFramework.Helpers">
             <summary>
             contains various helper functions
@@ -1111,6 +1096,21 @@
              <param name="text">The string to normalize. Cannot be null.</param>
              <returns>A normalized string with all spaces removed, trimmed, and converted to lowercase.</returns>
             <remarks>Returns empty string if input only contains whitespace</remarks>
+        </member>
+        <member name="F:UIFramework.Prefabs.UIFGameObjects">
+            <summary>
+            Root Game Object for all of UI in DDOL
+            </summary>
+        </member>
+        <member name="F:UIFramework.Prefabs.AssetBundleGameObject">
+            <summary>
+            UI Assets from the asset bundle
+            </summary>
+        </member>
+        <member name="F:UIFramework.Prefabs.TempStorage">
+            <summary>
+            Temporary game object storage as they're being instantiated
+            </summary>
         </member>
         <member name="T:UIFramework.Preferences">
             <summary>
