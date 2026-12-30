@@ -41,7 +41,7 @@ namespace UIFramework
 		internal static GameObject ModTab;
 		internal static GameObject CatTab;
 
-
+		//Entry Prefabs
 		internal static GameObject TextPrefab;
 		internal static GameObject BoolPrefab;
 		internal static GameObject IntPrefab;
@@ -50,6 +50,7 @@ namespace UIFramework
 		internal static GameObject DropDownPrefab;
 		internal static GameObject SliderPrefab;
 		internal static GameObject InputBindingPrefab;
+		internal static GameObject ComboItemPrefab;
 
 		internal static GameObject ButtonPrefab;
 
@@ -61,7 +62,7 @@ namespace UIFramework
 
 		static List<Texture2D> SteamFrameIcons;
 
-		static Dictionary<InputFlags, Texture2D> IconSource = new();
+		internal static Dictionary<string, Sprite> IconSource = new();
 
 		internal static void LoadAssetBundle()
 		{
@@ -73,12 +74,14 @@ namespace UIFramework
 			HiddenStorage.transform.SetParent(UIFGameObjects.transform, false);
 			HiddenStorage.SetActive(false);
 			//AssetBundleLoaded = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, "UIFramework.Assets.uiframework", "UIframework"), UIFGameObjects.transform);
-			/*string assetBundlePath = Application.platform == RuntimePlatform.Android ? "UIFramework.Assets.androidbundle" : "UIFramework.Assets.uiframework";
+			/*
 
 			AssetBundleGameObject = GameObject.Instantiate(LoadAssetFromStream<GameObject>(Core.CoreInstance, assetBundlePath, "UIframework"), UIFGameObjects.transform);
 			AssetBundleGameObject.name = "UIFrameworkAssets";*/
 
-			UIFAssets = Utilities.GetBundleFromEmbeddedResource("UIFramework.Assets.uiframework");
+			string assetBundlePath = Application.platform == RuntimePlatform.Android ? "UIFramework.Assets.androidbundle" : "UIFramework.Assets.uiframework";
+
+			UIFAssets = Utilities.GetBundleFromEmbeddedResource(assetBundlePath);
 			AssetBundleGameObject = GameObject.Instantiate(UIFAssets.LoadAsset<GameObject>("UIFramework"), UIFGameObjects.transform);
 
 			Canvas = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "UICanvas")?.gameObject;
@@ -95,6 +98,8 @@ namespace UIFramework
 			ModTab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ModEntry")?.gameObject;
 			CatTab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CategoryTab")?.gameObject;
 
+			#region Dataentry prefabs
+			//Data entry prefabs
 			TextPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryText")?.gameObject;
 			BoolPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryBool")?.gameObject;
 
@@ -106,8 +111,11 @@ namespace UIFramework
 			SliderPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntrySlider")?.gameObject;
 
 			InputBindingPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryComboArray")?.gameObject;
+			ComboItemPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ComboItem")?.gameObject;
 
 			ButtonPrefab = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "PrefEntryButton")?.gameObject;
+
+			#endregion
 
 
 			MainActionButton = AssetBundleGameObject.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SaveActionButton")?.gameObject.GetComponent<Button>();
@@ -167,19 +175,31 @@ namespace UIFramework
 			MainWindowSource.SetActive(false);
 
 			IconSource = LoadIcons();
-			
+
 		}
 
-		static Dictionary<InputFlags, Texture2D> LoadIcons()
+		static Dictionary<string, Sprite> LoadIcons()
 		{
-			Dictionary<InputFlags, Texture2D> iconsList = new Dictionary<InputFlags, Texture2D>();
+			foreach (string assetName in UIFAssets.GetAllAssetNames())
+			{
+				Debug.Log($"Found Asset: {assetName}");
+			}
+
+
+			Dictionary<string, Sprite> iconsList = new();
 
 			string[] names = Enum.GetNames<InputFlags>();
 			foreach (string name in names)
 			{
-				Texture2D icon = UIFAssets.LoadAsset<Texture2D>(name);
-				iconsList.Add(Enum.Parse<InputFlags>(name), icon);
-				Debug.Log($"Successfully added icon: {name}");
+				if (name == "None")
+					continue;
+
+				Sprite icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/steamframe/{name}.png");
+
+				icon.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+
+				iconsList.Add(name, icon);
+
 
 			}
 			return iconsList;

@@ -1,23 +1,69 @@
-﻿using System;
+﻿using Il2CppInterop.Runtime;
+using MelonLoader;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UIFramework.Adapters;
-using MelonLoader;
+using UIFramework.InputManager;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Image = UnityEngine.UI.Image;
 namespace UIFramework.Adapters;
 
 [RegisterTypeInIl2Cpp]
 internal class InputBindingAdapter : DataEntryAdapter
 {
+
+	GameObject comboArray => this.gameObject.transform.Find("Data/ComboArray").gameObject;
+	GameObject sourceLeft => this.gameObject.transform.Find("SourceSelection/LUsageArray").gameObject;
+	GameObject sourceRight => this.gameObject.transform.Find("SourceSelection/RUsageArray").gameObject;
+
+	GameObject chkSequence => this.gameObject.transform.Find("SourceSelection/Options/Sequence").gameObject;
+	GameObject btnReset => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject;
+	GameObject chkFilter => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject;
+
+
+	internal void OnValueChanged(object boxedValue)
+	{
+
+	}
+
 	protected override void DisplayData(object boxedValue)
 	{
-
+		ClearAllSelected();
+		PopulateSources();
 	}
 
-	public void OnValueChanged(object boxedValue) 
+	private void ClearAllSelected()
 	{
-
+		for (int i = comboArray.transform.childCount - 1; i >= 0; i--)
+		{
+			GameObject.Destroy(comboArray.transform.GetChild(i).gameObject);
+		}
 	}
 
+	private void PopulateSources()
+	{
+		foreach (string name in Enum.GetNames<InputFlags>())
+		{
+			if (name == "None")
+				continue;
+			try
+			{
+				GameObject inputItem = GameObject.Instantiate(Prefabs.ComboItemPrefab, name.Substring(0, 1) == "L" ? sourceLeft.transform : sourceRight.transform);
+				Image icon = inputItem.transform.GetChild(0).GetComponent<Image>();
+				icon.sprite = Prefabs.IconSource[name];
+			}
+			catch (Exception ex)
+			{
+				Debug.Log($"Error loading icon for button: {name} {ex})");
+
+			}
+
+
+		}
+
+	}
 }

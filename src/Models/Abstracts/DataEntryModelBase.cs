@@ -104,7 +104,7 @@ public abstract class DataEntryModelBase : EntryModelBase
 		{
 			case InputFlags:
 				GameObject inputBinding = UI.GetPrefabInstance(PrefabType.InputBinding);
-
+				inputBinding.AddComponent<InputBindingAdapter>();
 				return inputBinding;
 			case bool:
 				GameObject toggle = UI.GetPrefabInstance(PrefabType.Toggle);
