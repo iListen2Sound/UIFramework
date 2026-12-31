@@ -3,6 +3,7 @@ using MelonLoader;
 using System.Collections;
 using System.Diagnostics;
 using UIFramework.Adapters;
+using UIFramework.InputManager;
 using UIFramework.Models;
 using UnityEngine;
 using UnityEngine.CrashReportHandler;
@@ -45,7 +46,7 @@ namespace UIFramework
 			LoggerInstance.Msg("Initialized.");
 			//InputManager.TesterClass.Initialize(); //Initialize before UIFManager due to Tomlet registration
 			InputManager.Broker.Initialize();
-
+			//TesterClass.Initialize();
 			UIFManager.Init();
 
 		}

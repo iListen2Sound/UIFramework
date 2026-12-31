@@ -1,10 +1,16 @@
 ﻿{
-  "profiles": {
-    "Launch Game": {
-      "commandName": "Executable",
-      "executablePath": "%rumble%\\rumble.exe",
-      "commandLineArgs": "-vrmode openxr",
-      "workingDirectory": "%rumble%"
-    }
-  }
+	"profiles": {
+		"Launch Game": {
+			"commandName": "Executable",
+			"executablePath": "%rumble%\\rumble.exe",
+			"commandLineArgs": "-vrmode openxr",
+			"workingDirectory": "%rumble%"
+		},
+		"NO VR": {
+			"commandName": "Executable",
+			"executablePath": "%rumble%\\rumble.exe",
+			"commandLineArgs": "-vrmode none",
+			"workingDirectory": "%rumble%"
+		}
+	}
 }
