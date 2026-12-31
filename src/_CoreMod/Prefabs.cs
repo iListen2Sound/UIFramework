@@ -195,7 +195,7 @@ namespace UIFramework
 				if (name == "None")
 					continue;
 
-				Sprite icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/steamframe/{name}.png");
+				Sprite icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/default/{name}.png");
 
 				icon.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
