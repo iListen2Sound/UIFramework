@@ -56,6 +56,13 @@ internal class InputBindingAdapter : DataEntryAdapter
 		{
 			GameObject.Destroy(comboArray.transform.GetChild(i).gameObject);
 		}
+
+		foreach (KeyValuePair<InputFlags, Button> entry in sourceButtons)
+		{
+			entry.Value.interactable = true;
+		}
+
+		Debug.Log($"{selectedInput}");
 	}
 
 	private void PopulateSources()
@@ -78,7 +85,7 @@ internal class InputBindingAdapter : DataEntryAdapter
 				Button inputButton = inputItem.GetComponent<Button>();
 				inputButton.onClick.AddListener((Action)(() => { AddSelection(current, inputButton); inputButton.interactable = chkSequence.isOn ? true : false; }));
 
-				//sourceButtons[current] = inputButton; 
+				sourceButtons[current] = inputButton;
 			}
 			catch (Exception ex)
 			{
@@ -117,28 +124,5 @@ internal class InputBindingAdapter : DataEntryAdapter
 	{
 
 
-	}
-
-	private void UpdateDisplay()
-	{
-		for (int i = comboArray.transform.childCount - 1; i >= 0; i--)
-		{
-			GameObject.Destroy(comboArray.transform.GetChild(i).gameObject);
-		}
-		ulong remaining = (ulong)selectedInput;
-		while (remaining != 0)
-		{
-			int bitPosition = BitOperations.TrailingZeroCount(remaining);
-			InputFlags flag = (InputFlags)(1 << bitPosition);
-
-			GameObject clickedInput = GameObject.Instantiate(Prefabs.ComboItemPrefab, comboArray.transform);
-			Image icon = clickedInput.transform.GetChild(0).GetComponent<Image>();
-			icon.sprite = Prefabs.IconSource[flag];
-
-
-
-			remaining &= remaining - 1;
-
-		}
 	}
 }
