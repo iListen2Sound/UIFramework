@@ -195,7 +195,26 @@ namespace UIFramework
 				if (name == "None")
 					continue;
 
-				Sprite icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/default/{name}.png");
+				Sprite icon = null;
+				
+				try
+				{
+					if (UIFAssets.Contains($"assets/uiframework/icons/default/{name}.png"))
+					{
+						icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/default/{name}.png");
+						Debug.Log($"Asset Bundle Load: Found icon for: {name}.");
+					}
+					else
+					{
+						Debug.Warning($"Can't find icon for {name}. Replacing with fallback for unknown");
+						icon = UIFAssets.LoadAsset<Sprite>($"assets/uiframework/icons/unknown.png");
+					}
+				}
+				catch (Exception ex)
+				{
+					Debug.Error($"Asset not found for {name} and failed to replace with default fallback");
+				}
+
 
 				icon.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 

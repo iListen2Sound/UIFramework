@@ -16,6 +16,13 @@ namespace UIFramework.InputManager;
 internal static class Broker
 {
 	internal static InputActionMap ButtonSources = new("VRInputSources");
+	
+	static InputAction LSystem = ButtonSources.AddAction("LSystem", InputActionType.Button, "<XRController>{LeftHand}/{SystemButton}");
+	static InputAction RSystem = ButtonSources.AddAction("RSystem", InputActionType.Button, "<XRController>{RightHand}/{SystemButton}");
+	
+	static InputAction LMenu = ButtonSources.AddAction("LMenu", InputActionType.Button, "<XRController>{LeftHand}/{MenuButton}");
+	static InputAction RMenu = ButtonSources.AddAction("RMenu", InputActionType.Button, "<XRController>{RightHand}/{MenuButton}");	
+	
 	static InputAction LPrimary = ButtonSources.AddAction("LPrimary", InputActionType.Button, "<XRController>{LeftHand}/{PrimaryButton}");
 	static InputAction RPrimary = ButtonSources.AddAction("RPrimary", InputActionType.Button, "<XRController>{RightHand}/{PrimaryButton}");
 
@@ -46,11 +53,8 @@ internal static class Broker
 	static InputAction LStick = ButtonSources.AddAction("LStick", InputActionType.Button, "<XRController>{LeftHand}/{Primary2DAxisClick}");
 	static InputAction RStick = ButtonSources.AddAction("RStick", InputActionType.Button, "<XRController>{RightHand}/{Primary2DAxisClick}");
 
-	static InputAction LMenu = ButtonSources.AddAction("LMenu", InputActionType.Button, "<XRController>{LeftHand}/{MenuButton}");
-	static InputAction RMenu = ButtonSources.AddAction("RMenu", InputActionType.Button, "<XRController>{RightHand}/{MenuButton}");
-
-	static InputAction LSystem = ButtonSources.AddAction("LSystem", InputActionType.Button, "<XRController>{LeftHand}/{SystemButton}");
-	static InputAction RSystem = ButtonSources.AddAction("RSystem", InputActionType.Button, "<XRController>{RightHand}/{SystemButton}");
+	static InputAction LTrackpad = ButtonSources.AddAction("LTrackpad", InputActionType.Button, "<XRController>{LeftHand}/{Secondary2DAxisForce}", "press(pressPoint=0.25)");
+	static InputAction RTrackpad = ButtonSources.AddAction("RTrackpad", InputActionType.Button, "<XRController>{RightHand}/{Secondary2DAxisForce}", "press(pressPoint=0.25)");
 
 
 
