@@ -53,7 +53,7 @@ internal class InputBindingAdapter : DataEntryAdapter
 		ClearAllSelected();
 		PopulateSources();
 
-		btnReset.onClick.AddListener((Action)ClearAllSelected);
+		btnReset.onClick.AddListener((Action)(() => UI.RequestRefresh(EntryModel.ParentCategory.ParentMod)));
 		btnEdit.onClick.AddListener((Action)ToggleEdit);
 		pnlSources.SetActive(false);
 
