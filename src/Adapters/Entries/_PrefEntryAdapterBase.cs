@@ -34,6 +34,7 @@ public abstract class PrefEntryAdapterBase : SubModelAdapter
 	protected private EntryModelBase EntryModel => (EntryModelBase)_internalModel;
 	/// <summary>
 	/// This is called when the Save button is pressed. Override to create custom behaviour.
+	/// (Called through the presave signal from the WindowCoordinator)
 	/// </summary>
 	/// <remarks>Generally MelonPreferences are saved from the category, not the indivial entries.</remarks>
 	public virtual void PreSaveAction()
@@ -44,6 +45,7 @@ public abstract class PrefEntryAdapterBase : SubModelAdapter
 	/// </summary>
 	protected sealed override void ModelSet()
 	{
+		WindowCoordinator.PreSaveSignal += PreSaveAction;
 		DisplayMetadata();
 		DisplayContents();
 	}
@@ -95,5 +97,11 @@ public abstract class PrefEntryAdapterBase : SubModelAdapter
 		TomlValue inputVal = inputToml.GetValue("temp");
 
 		return TomletMain.To(targetType, inputVal);
+	}
+
+	void OnDestroy()
+	{
+		WindowCoordinator.PreSaveSignal -= PreSaveAction;
+		Debug.Log($"{DisplayName}: Unsubscribed from PreSaveSignal");
 	}
 }

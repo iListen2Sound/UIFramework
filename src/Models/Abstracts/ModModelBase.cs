@@ -32,7 +32,7 @@ public abstract class ModModelBase : SelectableModelBase
         AddSubmodel(categoryModel.Cast<IModelable>().ToArray());
     }
     /// <summary>
-    /// Calls individual category models' PreSaveAction method.
+    /// Calls individual category models' SaveAction method.
     /// </summary>
     public override void SaveAction()
     {

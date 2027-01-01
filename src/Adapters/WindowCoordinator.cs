@@ -29,11 +29,16 @@ public class WindowCoordinator : MonoBehaviour
 	protected RootModel _model;
 	public IModelable Model { get { return _model; } }
 
+	/// <summary>
+	/// Subscribe to this for PreSaveAction to be called
+	/// </summary>
+	internal static event Action PreSaveSignal;
+
 	protected GameObject MainCanvas;
 	protected ModListAdapter ModRegistryPanel;
 	protected CategoryListAdapter CatRegistryPanel;
 	protected PrefListAdapter PrefRegistryPanel;
-	private Button MainActionButton;
+	private Button SaveButton;
 	private Button DiscardActionButton;
 	private Button MinimizeButton;
 	private TextMeshProUGUI WindowTitle;
@@ -118,14 +123,14 @@ public class WindowCoordinator : MonoBehaviour
 		CatRegistryPanel = MainCanvas.transform.Find("Body/CatRegistry/Viewport/CatRegCont").gameObject.GetComponent<CategoryListAdapter>();
 		PrefRegistryPanel = MainCanvas.transform.Find("Body/PrefRegistry/Viewport/PrefRegCont").gameObject.GetComponent<PrefListAdapter>();
 
-		MainActionButton = MainCanvas.transform.Find("Body/SaveActionButton").gameObject.GetComponent<Button>();
+		SaveButton = MainCanvas.transform.Find("Body/SaveActionButton").gameObject.GetComponent<Button>();
 		DiscardActionButton = MainCanvas.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DiscardActionButton")?.gameObject.GetComponent<Button>();
 		MinimizeButton = MainCanvas.transform.Find("Ribbon/Minimize").gameObject.GetComponent<Button>();
 
 		WindowTitle = MainCanvas.transform.Find("Ribbon/WindowTitle").gameObject.GetComponent<TextMeshProUGUI>();
 		TitleButtonText = MainCanvas.transform.Find("Body/TitleButton/Text").gameObject.GetComponent<TextMeshProUGUI>();
 
-		MainActionButton.onClick.AddListener((UnityAction)SaveButtonClick);
+		SaveButton.onClick.AddListener((UnityAction)SaveButtonClick);
 
 		MinimizeButton.onClick.AddListener((UnityAction)(() => MainCanvas.SetActive(false)));
 		DragHandle = MainCanvas.transform.Find("Ribbon/DragHandle").gameObject.GetComponent<DragHandle>();
@@ -165,6 +170,17 @@ public class WindowCoordinator : MonoBehaviour
 	/// </remarks>
 	protected virtual void SaveButtonClick()
 	{
+		foreach(var subscriber in PreSaveSignal?.GetInvocationList())
+		{
+			try
+			{
+				subscriber.DynamicInvoke();
+			}
+			catch (Exception ex)
+			{
+				Debug.Log($"Error invoking PreSaveSignal subscriber: {ex.Message}", false, 2);
+			}
+		}
 
 		CatRegistryPanel.Model?.SaveAction();
 		RequestRefresh();
