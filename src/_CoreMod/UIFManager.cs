@@ -22,6 +22,7 @@ internal static class UIFManager
 
 	internal static int inactiveTimeLimit => (Preferences.InactivityTimeout?.Value * 1000) ?? 30000;
 
+	static bool disableTimeout;
 	internal static void Init()
 	{
 		Core.SceneLoaded += OnSceneLoad;
@@ -37,6 +38,13 @@ internal static class UIFManager
 		BuildUI();
 		Core.Updated += OnUpdate;
 		
+		string[] args = Environment.GetCommandLineArgs();
+		Debug.Log($"args: {string.Join(", ", args)}", true);
+		if (args.Contains("-NoUIFTimeout"))
+		{
+			disableTimeout = true;
+			Debug.Warning("UIFramework: Inactivity Timeout Disabled");
+		}
 	}
 
 	internal static void FirstLoad()
@@ -173,6 +181,10 @@ internal static class UIFManager
 		//Start stopwatch if user stopped interacting
 		else
 		{
+			if(disableTimeout)
+			{
+				return;
+			}
 			if (!displayTime.IsRunning)
 				displayTime.Start();
 		}

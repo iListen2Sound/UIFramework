@@ -59,7 +59,7 @@ namespace UIFramework
 		{
 			string prefix = ((LogLevels)logLevel).ToString();
 
-			System.Diagnostics.Debug.WriteLine($"\t[{DateTime.Now.TimeOfDay.ToString(@"hh\:mm\:ss\.fff")}]{message}", $"{prefix}");
+			System.Diagnostics.Debug.WriteLine($"\t[{DateTime.Now.TimeOfDay.ToString(@"hh\:mm\:ss\.fff")}]  {message}", $"{prefix}");
 			if (!debugMode && debugOnly)
 				return;
 			switch (logLevel)
