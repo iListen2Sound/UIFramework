@@ -1,3 +1,13 @@
+### New in 0.11.0
+<details><summary>New Feature: Input Bindings Preference</summary>
+</details>
+<details><summary>New Feature: Possibly added Android/Quest support</summary>
+Possibly. Don't have a Quest to test it on. (I do. I don't wanna put it on)
+</details>
+<details><summary>Fixed Pre-SaveAction not being called</summary> 
+PreSaveAction was not called in previous versions. It should now work allowing you to save user inputs when no event commits them to the edited value.
+</details>
+
 ### New in 0.10.3
 
 <details><summary>New feature: Added OnSliderValueChanged event </summary>
