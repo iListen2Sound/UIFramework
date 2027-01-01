@@ -16,21 +16,28 @@ using Image = UnityEngine.UI.Image;
 using Button = UnityEngine.UI.Button;
 using UnityEngine.Android;
 using Il2CppPlayFab.EconomyModels;
+using Il2CppTMPro;
 
 namespace UIFramework.Adapters;
 
 [RegisterTypeInIl2Cpp]
 internal class InputBindingAdapter : DataEntryAdapter
 {
+	InputFlags loadedValue;
 	InputFlags selectedInput = InputFlags.None;
 
 	GameObject comboArray => this.gameObject.transform.Find("Data/ComboArray").gameObject;
 	GameObject sourceLeft => this.gameObject.transform.Find("SourceSelection/LUsageArray").gameObject;
 	GameObject sourceRight => this.gameObject.transform.Find("SourceSelection/RUsageArray").gameObject;
 
-	Toggle chkSequence => this.gameObject.transform.Find("SourceSelection/Options/Sequence").gameObject.GetComponent<Toggle>();
-	Button btnReset => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject.GetComponent<Button>();
-	Toggle chkFilter => this.gameObject.transform.Find("SourceSelection/Options/Reset").gameObject.GetComponent<Toggle>();
+	Toggle chkSequence => this.gameObject.transform.Find("SourceSelection/Options/Sequence").GetComponent<Toggle>();
+	Button btnReset => this.gameObject.transform.Find("SourceSelection/Options/Reset").GetComponent<Button>();
+	Toggle chkFilter => this.gameObject.transform.Find("SourceSelection/Options/Reset").GetComponent<Toggle>();
+
+	GameObject pnlSources => this.gameObject.transform.Find("SourceSelection").gameObject;
+	Button btnEdit => this.transform.Find("EditOptions/Edit").GetComponent<Button>();
+
+
 
 
 	Dictionary<InputFlags, Button> sourceButtons = new();
@@ -47,6 +54,31 @@ internal class InputBindingAdapter : DataEntryAdapter
 		PopulateSources();
 
 		btnReset.onClick.AddListener((Action)ClearAllSelected);
+		btnEdit.onClick.AddListener((Action)ToggleEdit);
+		pnlSources.SetActive(false);
+
+		loadedValue = (InputFlags)boxedValue;
+
+		ulong inputsToDisplay = (ulong)loadedValue;
+		while (inputsToDisplay > 0)
+		{
+			ulong lowestBit = inputsToDisplay & (~inputsToDisplay + 1);
+			InputFlags currentExtractedFlag = (InputFlags)lowestBit;
+			AddSelection(currentExtractedFlag, sourceButtons[currentExtractedFlag]);
+			sourceButtons[currentExtractedFlag].interactable = false;
+
+			inputsToDisplay &= inputsToDisplay - 1;
+
+		}
+
+	}
+
+
+	private void ToggleEdit()
+	{
+		pnlSources.SetActive(!pnlSources.activeSelf);
+		btnEdit.gameObject.GetComponentInChildren<TextMeshProUGUI>().text = pnlSources.activeSelf ? "Done" : "Edit";
+
 	}
 
 	private void ClearAllSelected()
@@ -62,11 +94,14 @@ internal class InputBindingAdapter : DataEntryAdapter
 			entry.Value.interactable = true;
 		}
 
+
 		Debug.Log($"{selectedInput}");
 	}
 
 	private void PopulateSources()
 	{
+
+
 		foreach (string name in Enum.GetNames<InputFlags>())
 		{
 			if (name == "None")
@@ -104,8 +139,11 @@ internal class InputBindingAdapter : DataEntryAdapter
 		icon.sprite = Prefabs.IconSource[input];
 
 		Button clickedButton = clickedInput.GetComponent<Button>();
-		clickedButton.onClick.AddListener((Action)(() =>
+		clickedButton.onClick.AddListener((Action)
+		(() =>
 			{
+				if (!pnlSources.activeSelf)
+					return;
 				originator.interactable = true;
 				GameObject.Destroy(clickedInput);
 				selectedInput &= ~input;
@@ -116,13 +154,15 @@ internal class InputBindingAdapter : DataEntryAdapter
 		selectedInput |= input;
 		//UpdateDisplay();
 		Debug.Log($"{selectedInput}");
+
+		//SubmitValue(selectedInput);
 	}
 
-
-
-	private void RemoveSelection(InputFlags input, GameObject originator)
+	public override void PreSaveAction()
 	{
-
-
+		Debug.Log($"Inputs: PresaveAction called");
+		SubmitValue(selectedInput);
 	}
+	
+
 }

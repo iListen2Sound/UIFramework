@@ -102,6 +102,5 @@ public abstract class PrefEntryAdapterBase : SubModelAdapter
 	void OnDestroy()
 	{
 		WindowCoordinator.PreSaveSignal -= PreSaveAction;
-		Debug.Log($"{DisplayName}: Unsubscribed from PreSaveSignal");
 	}
 }

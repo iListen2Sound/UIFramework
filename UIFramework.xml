@@ -334,6 +334,7 @@
         <member name="M:UIFramework.Adapters.PrefEntryAdapterBase.PreSaveAction">
             <summary>
             This is called when the Save button is pressed. Override to create custom behaviour.
+            (Called through the presave signal from the WindowCoordinator)
             </summary>
             <remarks>Generally MelonPreferences are saved from the category, not the indivial entries.</remarks>
         </member>
@@ -457,6 +458,11 @@
             
              </summary>
         </member>
+        <member name="E:UIFramework.Adapters.WindowCoordinator.PreSaveSignal">
+            <summary>
+            Subscribe to this for PreSaveAction to be called
+            </summary>
+        </member>
         <member name="M:UIFramework.Adapters.WindowCoordinator.BuildModList">
             <summary>
             Resets the containers and build the modlist
@@ -522,7 +528,7 @@
         </member>
         <member name="M:UIFramework.Models.ModModelBase.SaveAction">
             <summary>
-            Calls individual category models' PreSaveAction method.
+            Calls individual category models' SaveAction method.
             </summary>
         </member>
         <member name="E:UIFramework.Models.ModModelBase.OnModSaved">
