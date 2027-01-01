@@ -1,4 +1,4 @@
-﻿
+﻿using System.Diagnostics;
 using MelonLoader;
 
 namespace UIFramework
@@ -25,8 +25,6 @@ namespace UIFramework
 			DebugUiText = DebugUi.GetComponent<TextMeshPro>();
 			DebugUi.SetActive(debugMode);
 		}
-
-
 		/// <summary>
 		/// updates the debug screen text
 		/// </summary>
@@ -59,6 +57,9 @@ namespace UIFramework
 		/// <param name="logLevel"></param>
 		internal static void Log(string message, bool debugOnly = true, int logLevel = 0)
 		{
+			string prefix = ((LogLevels)logLevel).ToString();
+
+			System.Diagnostics.Debug.WriteLine($"\t[{DateTime.Now.TimeOfDay.ToString(@"hh\:mm\:ss\.fff")}]{message}", $"{prefix}");
 			if (!debugMode && debugOnly)
 				return;
 			switch (logLevel)
@@ -73,6 +74,8 @@ namespace UIFramework
 					Melon<Core>.Logger.Msg(message);
 					break;
 			}
+
+
 		}
 
 		internal static void Deb(string message)
@@ -95,5 +98,14 @@ namespace UIFramework
 			Log(message, false, 2);
 		}
 
+
+
+	}
+
+	internal enum LogLevels
+	{
+		Info = 0,
+		Warn = 1,
+		Error = 2,
 	}
 }

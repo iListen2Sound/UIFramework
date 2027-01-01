@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace UIFramework.InputManager;
 
@@ -36,6 +37,9 @@ internal enum InputFlags : ulong
 	RStick			= 1 << 23, // 8388608	0100000000000000000000000
 	LTrackpad		= 1 << 24,
 	RTrackpad		= 1 << 25,
+	LGripForce		= 1 << 26,
+	RGripForce		= 1 << 27,
+
 }				
 				
 				

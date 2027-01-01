@@ -137,7 +137,7 @@ public class WindowCoordinator : MonoBehaviour
 		WindowTitle.text = $"{Core.CoreInstance.Info.Name} v{Core.CoreInstance.Info.Version}";
 		TitleButtonText.text = $"{Core.CoreInstance.Info.Name}\nv{Core.CoreInstance.Info.Version}";
 
-
+		PrefRegistryPanel.Infanticide();
 		BuildModList();
 	}
 
