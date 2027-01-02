@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UIFramework.InputManager;
 
-internal class Binding
+internal class Subscriber
 {
 	internal Action Delegate { get; set; } = null;
 
