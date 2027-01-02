@@ -1209,6 +1209,13 @@
             <returns></returns>
             <remarks>This is for ModUI Compatibility. If ModUI is installed, it ensures that UI Framework and ModUI always stay in sync</remarks>
         </member>
+        <member name="T:UIFramework.InputManager.InputFlags">
+            <summary>
+            Flag enum defining inputs 
+            Annotation Definition: 
+            ShortName = [Binding Name], Description = [Binding], Prompt = [define press point if analog]
+            </summary>
+        </member>
         <member name="T:UIFramework.InputManager.WrappedInput">
             <summary>
             UI Framework's wrapper for Unity's InputAction
