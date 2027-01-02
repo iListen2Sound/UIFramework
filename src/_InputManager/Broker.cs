@@ -39,38 +39,50 @@ internal static class Broker
 
 	public const InputFlags ExclusionsDefault = InputFlags.LSystem | InputFlags.LGripClick | InputFlags.LTriggerClick;
 
-	public const InputFlags ExclusionsSteamFrame = InputFlags.LGripForce | InputFlags.LTrackpad | UniquesSteamFrame;
+	public const InputFlags ExclusionsSteamFrame = InputFlags.LGripForce | InputFlags.LTrackpad | UniquesIndex;
 
 	public const InputFlags ExclusionsQuest = InputFlags.LMenu | UniquesIndex | UniquesSteamFrame;
 
 
+	private static InputFlags ActiveInputs = InputFlags.None;
 
 	internal static Dictionary<InputFlags, BrokeredInput> InputDict = new();
-
 	internal static void Initialize()
-	{		
+	{
 
 		Core.LoaderLoad += InitialLodaer; //=> ButtonSources.Enable();//Loader disables actionmap when it loads.
+		
 	}
 
 	static void InitialLodaer()
 	{
+		
+
+		if (Core.args.Contains("-debugKeyBinds"))
+			Debug.Log($"-debugKeyBinds enabled. Adding keyboard bindings to inputs");
+
 
 		foreach (InputFlags input in Enum.GetValues(typeof(InputFlags)))
 		{
-			if(input == InputFlags.None) continue;
+			if (input == InputFlags.None) continue;
 			ButtonSources.Disable();
 			Type inputFlagType = input.GetType();
 			try
 			{
 				DisplayAttribute attr = inputFlagType.GetField(input.ToString()).GetCustomAttribute<DisplayAttribute>();
 
-				Debug.Log(String.Join("| ", attr.ShortName, InputActionType.Button, attr.Description, attr.Prompt == "analog" ? pressPoint : null));
+				Debug.Log(String.Join("| ", attr.ShortName, InputActionType.Button, attr.Name, attr.Prompt == "analog" ? pressPoint : null));
 				BrokeredInput brokered = new
 				(
-					ButtonSources.AddAction(attr.ShortName, InputActionType.Button, attr.Description, attr.Prompt == "analog" ? pressPoint : null)
+					ButtonSources.AddAction(attr.ShortName, InputActionType.Button, attr.Name, attr.Prompt == "analog" ? pressPoint : null)
 				);
+				if (Core.args.Contains("-debugKeyBinds"))
+				{
+					Debug.Log($"-debugKeyBinds enabled. Adding keyboard bindings to inputs");
+					brokered.UnityAction.AddBinding(attr.Description);
+				}
 
+				InputDict[input] = brokered;
 
 			}
 			catch (Exception ex)
@@ -79,8 +91,25 @@ internal static class Broker
 			}
 		}
 		ButtonSources.Enable();
+		Core.Updated += OnUpdate;
 	}
 
+	static void OnUpdate()
+	{
+		foreach (InputFlags current in InputDict.Keys)
+		{
+			if (InputDict[current].UnityAction.WasPressedThisFrame())
+			{
+				ActiveInputs |= current;
+			}
+			if (InputDict[current].UnityAction.WasReleasedThisFrame())
+			{
+				ActiveInputs &= ~current;
+			}
+		}
+
+		Debug.DiffLog($"{ActiveInputs}");
+	}
 
 
 }

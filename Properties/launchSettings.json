@@ -1,16 +1,16 @@
-﻿{
-	"profiles": {
-		"Launch Game": {
-			"commandName": "Executable",
-			"executablePath": "%rumble%\\rumble.exe",
-			"commandLineArgs": "-vrmode openxr -NoUIFTimeout",
-			"workingDirectory": "%rumble%"
-		},
-		"NO VR": {
-			"commandName": "Executable",
-			"executablePath": "%rumble%\\rumble.exe",
-			"commandLineArgs": "-vrmode none -NoUIFTimeout",
-			"workingDirectory": "%rumble%"
-		}
-	}
+{
+  "profiles": {
+    "Launch Game": {
+      "commandName": "Executable",
+      "executablePath": "%rumble%\\rumble.exe",
+      "commandLineArgs": "-vrmode none -NoUIFTimeout -debugKeyBinds",
+      "workingDirectory": "%rumble%"
+    },
+    "NO VR": {
+      "commandName": "Executable",
+      "executablePath": "%rumble%\\rumble.exe",
+      "commandLineArgs": "-vrmode none -NoUIFTimeout",
+      "workingDirectory": "%rumble%"
+    }
+  }
 }

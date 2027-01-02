@@ -101,18 +101,26 @@ internal class InputBindingAdapter : DataEntryAdapter
 	private void PopulateSources()
 	{
 
+		
+		InputFlags exclusions;
+		
+		//Add more exclusions as needed (left hand only)
+		exclusions = Broker.ExclusionsDefault;
 
+		//Bitshift and union currently defined exclusions to get right hand
+		exclusions |= Broker.ExclusionsSteamFrame;
+
+		exclusions |= (InputFlags)((ulong)exclusions << 1);
 		foreach (InputFlags current in Enum.GetValues<InputFlags>())
 		{
 			if (current == InputFlags.None)
 				continue;
 
+			
 
-			//InputFlags current = Enum.Parse<InputFlags>(current);
 			try
 			{
-
-				Debug.Log($"{(ulong)current}= {((ulong)current % 2UL)}");
+				
 				GameObject inputItem = GameObject.Instantiate(Prefabs.ComboItemPrefab, (BitOperations.TrailingZeroCount((ulong)current) % 2 == 0) ? sourceLeft.transform : sourceRight.transform);
 				inputItem.name = current.ToString();
 				Image icon = inputItem.transform.GetChild(0).GetComponent<Image>();
@@ -124,6 +132,11 @@ internal class InputBindingAdapter : DataEntryAdapter
 				inputButton.onClick.AddListener((Action)(() => { AddSelection(current, inputButton); inputButton.interactable = chkSequence.isOn ? true : false; }));
 
 				sourceButtons[current] = inputButton;
+
+				//Disable items that have positive exclusion flags
+				inputItem.SetActive((exclusions & current) == 0);
+				Debug.Log($"{current} Excluded: {(exclusions & current) != 0} ");
+
 			}
 			catch (Exception ex)
 			{

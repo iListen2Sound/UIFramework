@@ -34,5 +34,6 @@ internal class BrokeredInput : WrappedInput
 			throw new ArgumentException($"InputAction name '{inputAction.name}' does not match any InputFlags enum value.");
 		}
 		Pressed += () => Debug.Log($"Brokered Input Pressed: {Input}", true);
+		Released += () => Debug.Log($"Brokered Input Released: {Input}", true);
 	}
 }

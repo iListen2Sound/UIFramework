@@ -36,12 +36,14 @@ namespace UIFramework
 	{
 		internal static Core CoreInstance;
 
+		internal static string[] args;
 
 
 #pragma warning disable CS1591
 		public override void OnInitializeMelon()
 		{
 
+			args = Environment.GetCommandLineArgs();
 			CoreInstance = this;
 			LoggerInstance.Msg("Initialized.");
 			//InputManager.TesterClass.Initialize(); //Initialize before UIFManager due to Tomlet registration

@@ -38,9 +38,9 @@ internal static class UIFManager
 		BuildUI();
 		Core.Updated += OnUpdate;
 		
-		string[] args = Environment.GetCommandLineArgs();
-		Debug.Log($"args: {string.Join(", ", args)}", true);
-		if (args.Contains("-NoUIFTimeout"))
+		
+		Debug.Log($"args: {string.Join(", ", Core.args)}", true);
+		if (Core.args.Contains("-NoUIFTimeout"))
 		{
 			disableTimeout = true;
 			Debug.Warning("UIFramework: Inactivity Timeout Disabled");

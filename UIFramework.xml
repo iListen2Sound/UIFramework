@@ -1213,7 +1213,7 @@
             <summary>
             Flag enum defining inputs 
             Annotation Definition: 
-            ShortName = [Binding Name], Description = [Binding], Prompt = [define press point if analog]
+            ShortName = [Binding Name], Name = [Binding], Prompt = [define press point if analog]
             </summary>
         </member>
         <member name="T:UIFramework.InputManager.WrappedInput">
