@@ -18,6 +18,7 @@ namespace UIFramework.InputManager;
 
 internal static class Broker
 {
+	#region InputManagement
 	internal static InputActionMap ButtonSources = new("VRInputSources");
 
 	internal const string LCONTROL = "<XRController>{LeftHand}/";
@@ -51,12 +52,12 @@ internal static class Broker
 	{
 
 		Core.LoaderLoad += InitialLodaer; //=> ButtonSources.Enable();//Loader disables actionmap when it loads.
-		
+
 	}
 
 	static void InitialLodaer()
 	{
-		
+
 
 		if (Core.args.Contains("-debugKeyBinds"))
 			Debug.Log($"-debugKeyBinds enabled. Adding keyboard bindings to inputs");
@@ -109,7 +110,48 @@ internal static class Broker
 		}
 
 		Debug.DiffLog($"{ActiveInputs}");
+
+		ScanSubscribers();
+	}
+	#endregion
+
+	#region ComboResolution
+
+
+	private static Dictionary<InputFlags, Action> comboSubscribers = new();
+	internal static void SubscribeTo(InputFlags newCombo, Subscriber binding)
+	{
+		if (newCombo == InputFlags.None)
+		{
+			Debug.Log($"Cannot subscribe to None combo for binding {binding.Delegate.Method.Name}", true, 1);
+			return;
+		}
+
+		if (binding.Combo != InputFlags.None)
+		{
+			comboSubscribers[binding.Combo] -= binding.Delegate;
+		}
+
+
+		if (comboSubscribers[binding.Combo].GetInvocationList().Length == 0)
+		{
+			comboSubscribers.Remove(binding.Combo);
+		}
+
+		comboSubscribers[newCombo] += binding.Delegate;
 	}
 
+	static void ScanSubscribers()
+	{
+		foreach (var combo in comboSubscribers.Keys)
+		{
+			if ((ActiveInputs & combo) == combo)
+			{
+				Debug.Log($"Combo {combo} detected. Invoking subscribers.", true);
+				comboSubscribers[combo]?.Invoke();
+			}
+		}
+	}
+	#endregion
 
 }
