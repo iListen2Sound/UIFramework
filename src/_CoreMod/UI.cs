@@ -5,6 +5,7 @@ using UIFramework.UiExtensions;
 using UIFramework.Adapters;
 using UIFramework.Models;
 using System.Data;
+using UIFramework.InputManager;
 namespace UIFramework;
 /// <summary>
 /// primary public facing class, modders will interact with this to register their preferences and build the UI.
@@ -74,6 +75,12 @@ public static partial class UI
 	{
 		ButtonAsEntry button = new() { Handler = handler, ButtonText = buttonText, DisplayName = displayName, Description = description };
 		category.CreateEntry<ButtonAsEntry>($"PlaceHolder{buttonText + displayName + description}", button, displayName, description, false, true, button);
+	}
+
+	public static void CreateBindingEntry(MelonBase modClass, MelonPreferences_Category category, string name, string displayName, string description, InputFlags inputs, Action handler)
+	{
+		category.CreateEntry<InputFlags>(name, inputs, displayName, description, false, false);
+
 	}
 	/// <summary>
 	///

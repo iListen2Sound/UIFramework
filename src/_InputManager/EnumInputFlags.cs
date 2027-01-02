@@ -13,7 +13,7 @@ namespace UIFramework.InputManager;
 /// ShortName = [Binding Name], Name = [Binding], Prompt = [define press point if analog]
 /// </summary>
 [Flags]
-internal enum InputFlags : ulong
+public enum InputFlags : ulong
 {
 	None			= 0,
 	[Display(ShortName = "LSystem",Name = Broker.LCONTROL+ "{SystemButton}", GroupName ="None", Description ="<Keyboard>/a")]
