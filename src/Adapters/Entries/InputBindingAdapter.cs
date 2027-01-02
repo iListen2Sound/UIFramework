@@ -102,16 +102,19 @@ internal class InputBindingAdapter : DataEntryAdapter
 	{
 
 
-		foreach (string name in Enum.GetNames<InputFlags>())
+		foreach (InputFlags current in Enum.GetValues<InputFlags>())
 		{
-			if (name == "None")
+			if (current == InputFlags.None)
 				continue;
 
-			InputFlags current = Enum.Parse<InputFlags>(name);
+
+			//InputFlags current = Enum.Parse<InputFlags>(current);
 			try
 			{
-				GameObject inputItem = GameObject.Instantiate(Prefabs.ComboItemPrefab, name.Substring(0, 1) == "L" ? sourceLeft.transform : sourceRight.transform);
-				inputItem.name = name;
+
+				Debug.Log($"{(ulong)current}= {((ulong)current % 2UL)}");
+				GameObject inputItem = GameObject.Instantiate(Prefabs.ComboItemPrefab, (BitOperations.TrailingZeroCount((ulong)current) % 2 == 0) ? sourceLeft.transform : sourceRight.transform);
+				inputItem.name = current.ToString();
 				Image icon = inputItem.transform.GetChild(0).GetComponent<Image>();
 				icon.sprite = Prefabs.IconSource[current];
 
@@ -124,7 +127,7 @@ internal class InputBindingAdapter : DataEntryAdapter
 			}
 			catch (Exception ex)
 			{
-				Debug.Log($"Error loading icon for button: {name} {ex})");
+				Debug.Log($"Error loading icon for button: {current} {ex})");
 
 			}
 		}
@@ -163,6 +166,6 @@ internal class InputBindingAdapter : DataEntryAdapter
 		Debug.Log($"Inputs: PresaveAction called");
 		SubmitValue(selectedInput);
 	}
-	
+
 
 }
